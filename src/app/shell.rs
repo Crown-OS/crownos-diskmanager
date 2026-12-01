@@ -1,5 +1,5 @@
-use crownui::kit::{INTER_FAMILY, sidebar_with_header, toast_host, use_theme};
-use crownui::prelude::{Cx, Listeners, Styled, View, keyed, vstack, zstack};
+use crownui::kit::{INTER_FAMILY, sidebar_with_header, toast_host};
+use crownui::prelude::{Cx, Listeners, Styled, View, keyed, zstack};
 
 use super::actions::{ContextMenu, context_menu_layer};
 use super::close_guard::guard_close;
@@ -10,10 +10,8 @@ use crate::dialogs;
 use crate::pages;
 use crate::sidebar::sidebar_menus;
 use crate::state::Store;
-use crate::util::tint::tint;
 
 pub fn shell(cx: &mut Cx, store: Store) -> impl View + use<> {
-    let theme = use_theme(cx);
     let menu = ContextMenu::new(cx);
     keep_selection_valid(cx, store);
     guard_close(cx, store);
@@ -27,13 +25,8 @@ pub fn shell(cx: &mut Cx, store: Store) -> impl View + use<> {
     .flex_1()
     .flex_col()
     .min_h(0.0);
-    let backdrop = vstack(())
-        .absolute()
-        .inset(0.0)
-        .bg(tint(theme, |theme| theme.surface.bg));
     toast_host(
         zstack((
-            backdrop,
             sidebar_with_header(sidebar_menus(cx, store, menu), toolbar(store), content),
             context_menu_layer(store, menu),
             dialogs::host(store),
