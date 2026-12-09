@@ -35,7 +35,7 @@ window @0,0 1100x740
     group "Selected region" @298,226.8 764x113.2
       text "Partition 5" @316,244.8 237.6x20.4
       text "FAT32 · 1.1 GB · mounted at /boot" @316,267.2 237.6x14.4
-      button "Open in Files" @903.4,244.8 140.6x28
+      button "Open in Files" @903.4,249.2 140.6x28
       progress_bar "Partition 5 usage" value="17 %" @316,293.6 728x28.4
         text "180 MB used of 1.1 GB · 890 MB free" @316,307.6 728x14.4
     group "Health" @298,388 764x338
